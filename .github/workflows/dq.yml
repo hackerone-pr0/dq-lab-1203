@@ -1,0 +1,24 @@
+name: dq-probe
+on:
+  repository_dispatch:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: note
+        required: false
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: context
+        env:
+          EV: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+          TRIG: ${{ github.triggering_actor }}
+          ACT: ${{ github.event.action }}
+          SENDER: ${{ github.event.sender.login }}
+          HAS_SECRET: ${{ secrets.LAB_SECRET != '' }}
+        run: |
+          echo "event=$EV action=$ACT actor=$ACTOR triggering=$TRIG sender=$SENDER has_secret=$HAS_SECRET"
